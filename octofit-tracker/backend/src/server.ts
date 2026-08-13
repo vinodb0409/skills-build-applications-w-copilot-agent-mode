@@ -2,22 +2,27 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
-import { getApiBaseUrl, getServerAddress } from './config/api.js';
 import usersRouter from './routes/users.js';
 import activitiesRouter from './routes/activities.js';
 
 dotenv.config();
 
 const app = express();
-const { host, port } = getServerAddress();
+const port = Number(process.env.PORT ?? 8000);
+const host = '0.0.0.0';
 const mongoUri = process.env.MONGODB_URI ?? 'mongodb://localhost:27017/octofit_db';
+
+// Build API base URL with Codespaces support
+const CODESPACE_NAME = process.env.CODESPACE_NAME;
+const apiBaseUrl = CODESPACE_NAME
+  ? `https://${CODESPACE_NAME}-8000.app.github.dev`
+  : 'http://localhost:8000';
 
 app.use(cors());
 app.use(express.json());
 
 // Health check endpoint
 app.get('/api/health', (_req, res) => {
-  const apiBaseUrl = getApiBaseUrl();
   res.json({
     status: 'ok',
     message: 'Octofit Tracker API is running',
@@ -31,7 +36,6 @@ app.use('/api/activities', activitiesRouter);
 
 // Root endpoint
 app.get('/', (_req, res) => {
-  const apiBaseUrl = getApiBaseUrl();
   res.json({
     message: 'Octofit Tracker API',
     apiBaseUrl,
@@ -49,7 +53,6 @@ const startServer = async () => {
     console.log('Connected to MongoDB at', mongoUri);
 
     app.listen(port, host, () => {
-      const apiBaseUrl = getApiBaseUrl();
       console.log(`
 ✓ Octofit backend is running
   Local URL: http://localhost:${port}
