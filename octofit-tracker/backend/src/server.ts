@@ -4,6 +4,9 @@ import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import usersRouter from './routes/users.js';
 import activitiesRouter from './routes/activities.js';
+import teamsRouter from './routes/teams.js';
+import leaderboardRouter from './routes/leaderboard.js';
+import workoutsRouter from './routes/workouts.js';
 
 dotenv.config();
 
@@ -33,6 +36,9 @@ app.get('/api/health', (_req, res) => {
 // Route handlers
 app.use('/api/users', usersRouter);
 app.use('/api/activities', activitiesRouter);
+app.use('/api/teams', teamsRouter);
+app.use('/api/leaderboard', leaderboardRouter);
+app.use('/api/workouts', workoutsRouter);
 
 // Root endpoint
 app.get('/', (_req, res) => {
@@ -43,6 +49,9 @@ app.get('/', (_req, res) => {
       health: '/api/health',
       users: '/api/users',
       activities: '/api/activities',
+      teams: '/api/teams',
+      leaderboard: '/api/leaderboard',
+      workouts: '/api/workouts',
     },
   });
 });
@@ -61,6 +70,9 @@ const startServer = async () => {
     - GET /api/health
     - GET /api/users
     - GET /api/activities
+    - GET /api/teams
+    - GET /api/leaderboard
+    - GET /api/workouts
       `);
     });
   } catch (error) {
